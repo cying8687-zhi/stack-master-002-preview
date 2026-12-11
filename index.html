@@ -4,7 +4,8 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#101827" />
-    <title>STACK MASTER</title>
+    <meta name="application-version" content="1.5.0" />
+    <title>STACK MASTER V1.5.0</title>
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
@@ -44,7 +45,7 @@
             <button class="mode-card primary" id="classicButton" type="button">
               <span class="mode-icon">▥</span><span><strong data-i18n="classic">经典模式</strong><small data-i18n="classicHint">无限堆叠，挑战你的最高分</small></span><span class="arrow">→</span>
             </button>
-            <div class="mode-card disabled"><span class="mode-icon">◈</span><span><strong data-i18n="levels">关卡模式</strong><small data-i18n="comingSoon">COMING SOON</small></span></div>
+            <button class="mode-card" id="levelsButton" type="button"><span class="mode-icon">◈</span><span><strong data-i18n="levels">关卡模式</strong><small data-i18n="levelsHint">20关逐步挑战</small></span><span class="arrow">→</span></button>
             <div class="mode-card disabled"><span class="mode-icon">✦</span><span><strong data-i18n="daily">每日挑战</strong><small data-i18n="comingSoon">COMING SOON</small></span></div>
           </div>
           <div class="stats-preview">
@@ -52,6 +53,13 @@
             <div><span data-i18n="bestHeight">最高层数</span><b id="menuBestHeight">0</b></div>
           </div>
           <p class="hint" data-i18n="menuHint">点击经典模式开始 · 空格键落块</p>
+        </section>
+
+        <section class="levels-screen hidden" id="levelsScreen">
+          <div class="levels-heading"><div><p class="eyebrow" data-i18n="levels">关卡模式</p><h2 data-i18n="selectLevel">选择关卡</h2></div><button class="text-button levels-back" id="levelsBackButton" type="button" data-i18n="backHome">返回主页</button></div>
+          <p class="level-objective" id="levelObjective" aria-live="polite"></p>
+          <div class="level-grid" id="levelGrid" aria-label="Level selection"></div>
+          <button class="action-button level-start" id="levelStartButton" type="button" data-i18n="startLevel">开始关卡</button>
         </section>
 
         <section class="game-screen hidden" id="gameScreen">
@@ -81,6 +89,8 @@
           <div class="final-score"><span data-i18n="finalScore">本局分数</span><strong id="finalScore">0</strong></div>
           <div class="result-grid"><div><span data-i18n="height">层数</span><b id="finalHeight">0</b></div><div><span data-i18n="perfects">Perfect</span><b id="finalPerfect">0</b></div><div><span data-i18n="bestScore">历史最高</span><b id="finalBest">0</b></div></div>
           <p class="new-record hidden" id="newRecord" data-i18n="newRecord">NEW RECORD!</p>
+          <p class="level-result-detail hidden" id="levelResultDetail"></p>
+          <button class="action-button hidden" id="levelNextButton" type="button" data-i18n="nextLevel">下一关</button>
           <button class="action-button" id="retryButton" type="button" data-i18n="playAgain">再玩一次</button>
           <button class="text-button" id="resultHomeButton" type="button" data-i18n="backHome">返回主页</button>
         </section>
