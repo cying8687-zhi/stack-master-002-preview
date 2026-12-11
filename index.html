@@ -4,8 +4,8 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#101827" />
-    <meta name="application-version" content="1.5.1" />
-    <title>STACK MASTER V1.5.1</title>
+    <meta name="application-version" content="1.6.0" />
+    <title>STACK MASTER V1.6.0</title>
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
@@ -46,7 +46,7 @@
               <span class="mode-icon">▥</span><span><strong data-i18n="classic">经典模式</strong><small data-i18n="classicHint">无限堆叠，挑战你的最高分</small></span><span class="arrow">→</span>
             </button>
             <button class="mode-card" id="levelsButton" type="button"><span class="mode-icon">◈</span><span><strong data-i18n="levels">关卡模式</strong><small data-i18n="levelsHint">20关逐步挑战</small></span><span class="arrow">→</span></button>
-            <div class="mode-card disabled"><span class="mode-icon">✦</span><span><strong data-i18n="daily">每日挑战</strong><small data-i18n="comingSoon">COMING SOON</small></span></div>
+            <button class="mode-card" id="dailyButton" type="button"><span class="mode-icon">✦</span><span><strong data-i18n="daily">每日挑战</strong><small data-daily-i18n="dailyModeHint">每日固定挑战</small></span><span class="arrow">→</span></button>
           </div>
           <div class="stats-preview">
             <div><span data-i18n="bestScore">最高分</span><b id="menuBestScore">0</b></div>
@@ -60,6 +60,24 @@
           <p class="level-objective" id="levelObjective" aria-live="polite"></p>
           <div class="level-grid" id="levelGrid" aria-label="Level selection"></div>
           <button class="action-button level-start" id="levelStartButton" type="button" data-i18n="startLevel">开始关卡</button>
+        </section>
+
+        <section class="daily-screen hidden" id="dailyScreen">
+          <div class="daily-heading"><div><p class="eyebrow" data-daily-i18n="dailyTitle">DAILY CHALLENGE</p><h2 id="dailyDate"></h2></div><button class="text-button daily-back" id="dailyBackButton" type="button" data-i18n="backHome">返回主页</button></div>
+          <article class="daily-challenge-card">
+            <h3 id="dailyChallengeName"></h3>
+            <div class="daily-badges"><span id="dailyTypeBadge"></span><span id="dailyDifficultyBadge"></span></div>
+            <p class="daily-goal" id="dailyGoal"></p>
+            <p class="daily-rules" id="dailyRules"></p>
+          </article>
+          <div class="daily-eligibility"><span data-daily-i18n="officialStatusLabel">正式挑战</span><strong id="dailyOfficialStatus"></strong></div>
+          <div class="daily-actions">
+            <button class="secondary-button" id="dailyPracticeButton" type="button" data-daily-i18n="practice">练习</button>
+            <button class="action-button" id="dailyOfficialButton" type="button" data-daily-i18n="officialChallenge">正式挑战</button>
+          </div>
+          <div class="daily-guidance"><p data-daily-i18n="practiceHint">练习不限次数，不影响正式资格和正式成绩。</p><p data-daily-i18n="officialHint">正式挑战开始后即使用今日唯一资格。</p></div>
+          <p class="daily-today-result hidden" id="dailyTodayResult"></p>
+          <section class="daily-records"><div class="daily-record-heading"><h3 data-daily-i18n="dailyBest">个人最佳</h3><p id="dailyBestValue">—</p></div><h3 data-daily-i18n="dailyHistory">历史正式成绩</h3><div id="dailyHistoryList" class="daily-history-list"></div></section>
         </section>
 
         <section class="game-screen hidden" id="gameScreen">
@@ -90,6 +108,9 @@
           <div class="result-grid"><div><span data-i18n="height">层数</span><b id="finalHeight">0</b></div><div><span data-i18n="perfects">Perfect</span><b id="finalPerfect">0</b></div><div><span data-i18n="bestScore">历史最高</span><b id="finalBest">0</b></div></div>
           <p class="new-record hidden" id="newRecord" data-i18n="newRecord">NEW RECORD!</p>
           <p class="level-result-detail hidden" id="levelResultDetail"></p>
+          <p class="daily-result-detail hidden" id="dailyResultDetail"></p>
+          <button class="secondary-button hidden" id="dailyShareButton" type="button" data-daily-i18n="shareScore">分享成绩</button>
+          <p class="daily-share-status" id="dailyShareStatus" aria-live="polite"></p>
           <button class="action-button hidden" id="levelNextButton" type="button" data-i18n="nextLevel">下一关</button>
           <button class="action-button" id="retryButton" type="button" data-i18n="playAgain">再玩一次</button>
           <button class="text-button" id="resultHomeButton" type="button" data-i18n="backHome">返回主页</button>
